@@ -1,0 +1,8 @@
+TODO:
+
+pretty UI: text, arrangement, animation
+higher-level has more blocks and higher initial pong speed. 
+pong speed up at breaking blocks.
+breaking some blocks gains powers(two balls, extra life, etc).
+before next level choose from three boosts(smaller paddle but faster ball, etc)
+sound effects

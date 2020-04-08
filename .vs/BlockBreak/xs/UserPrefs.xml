@@ -1,0 +1,35 @@
+﻿<Properties StartupConfiguration="{2DD59373-ACCE-44C6-AAFA-39EC0C110E44}|">
+  <MonoDevelop.Ide.Workbench ActiveDocument="Assets/c#/GameMechanics/LevelManager.cs">
+    <Files>
+      <File FileName="Assets/c#/GameMechanics/Controller.cs" Line="17" Column="21" />
+      <File FileName="Assets/c#/GameManager.cs" Line="10" Column="27" />
+      <File FileName="Assets/c#/GameMechanics/LevelManager.cs" Line="58" Column="9" />
+      <File FileName="Assets/c#/GameMechanics/Blocks.cs" Line="34" Column="9" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="BlockBreak" expanded="True">
+            <Node name="Assets" expanded="True">
+              <Node name="c#" expanded="True">
+                <Node name="buffGears" expanded="True" />
+                <Node name="buffs" expanded="True" />
+                <Node name="GameMechanics" expanded="True">
+                  <Node name="LevelManager.cs" selected="True" />
+                </Node>
+                <Node name="HUDGears" expanded="True" />
+              </Node>
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.ItemProperties.Assembly-CSharp PreferredExecutionTarget="Unity.Editor" />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MultiItemStartupConfigurations />
+</Properties>
