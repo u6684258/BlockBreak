@@ -9,10 +9,13 @@ public class Pong : MonoBehaviour {
     public float speedAccel = 0.1f;
     public float maxSpeed = 30;
     public float turnFactor = 0.005f;
+    public Vector3 initial_dir = new Vector3(1, 0, 0);
+    public float waiting_time = 3f;
+    private bool ball_start = false;
+    private Vector3 initPos;
     private GameObject last_toucher;
     private Rigidbody2D rb;
     private Vector3 dir;
-    public Vector3 initPos;
     private List<BuffCarrier> buffCarriers;
 
     private string last_collider = "";
@@ -25,14 +28,22 @@ public class Pong : MonoBehaviour {
 	void Start () {
         rb = GetComponent<Rigidbody2D>();
         initPos = gameObject.transform.position;
-        last_toucher = GameObject.Find("Player1");
+        last_toucher = null;
         this.buffCarriers = new List<BuffCarrier>();
         NewGame();
     }
 
     private void Update()
     {
-        SpeedCkeck();
+        if (ball_start)
+            SpeedCkeck();
+        else
+        {
+            waiting_time -= Time.deltaTime;
+            if (waiting_time <= 0)
+                launch_ball();
+        }
+
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -42,8 +53,11 @@ public class Pong : MonoBehaviour {
 
         dir = Vector3.Reflect(dir, collision.contacts[0].normal);
         last_collider = collision.collider.name;
-
-        if (collision.gameObject.tag == "Player")
+        if (last_collider.Contains("wall") || last_collider.Contains("Pong"))
+        {
+            return;
+        }
+        else if (last_collider.Contains("Player"))
         {
             last_toucher = collision.gameObject;
             Rigidbody2D rbPlayer = collision.gameObject.GetComponent<Rigidbody2D>();
@@ -67,9 +81,14 @@ public class Pong : MonoBehaviour {
                 }
                 ResetPlayerBuffSet();
             }
+            // no bounce with angle > 45 degree on paddle
+            //if (Mathf.Abs(dir.x) < Mathf.Abs(dir.y))
+            //{
+            //    dir.y = dir.y > 0 ? Mathf.Abs(dir.x) : -Mathf.Abs(dir.x);
+            //}
 
         }
-        else if (collision.gameObject.transform.parent != null && collision.gameObject.transform.parent.tag == "Respawn")
+        else if (last_collider.Contains("block"))
         {
             curSpeed += speedAccel;
         }
@@ -77,14 +96,16 @@ public class Pong : MonoBehaviour {
         dir += dir.x > 0f ? new Vector3((Random.value) / 5, 0, 0)
                     : new Vector3(-(Random.value) / 5, 0, 0);
 
-        if (Mathf.Abs(dir.x) < Mathf.Abs(dir.y))
-        {
-            dir.y = dir.y > 0 ? Mathf.Abs(dir.x) : -Mathf.Abs(dir.x);
-        }
+        
         if (curSpeed > maxSpeed)
             curSpeed = maxSpeed;
         dir = dir.normalized;
         rb.velocity = dir * curSpeed;
+        if (curSpeed > GameManager.gameManager.pongController.cur_max_speed)
+        {
+            GameManager.gameManager.pongController.cur_max_speed = curSpeed;
+            GameManager.gameManager.pongController.SetAllSpeed(curSpeed);
+        }
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -92,7 +113,7 @@ public class Pong : MonoBehaviour {
         {
             if (other.gameObject.name == "Check_bar_" + i)
                 GameManager.gameManager.DecreaseLife(i);
-            Invoke("NewGame", 2f);
+            Invoke("EndBall",2);
         }
     }
 
@@ -101,17 +122,25 @@ public class Pong : MonoBehaviour {
             return;
         gameObject.transform.position = initPos;
         ResetPlayerBuffSet();
-        dir = GameManager.gameManager.dirs[Random.Range(0, 8)];
-        Invoke("Nothing", 2f);
+        //dir = GameManager.gameManager.dirs[Random.Range(0, 8)];
+        ball_start = false;
+        this.gameObject.GetComponent<BoxCollider2D>().enabled = false;
+    }
+
+    private void launch_ball() {
+        dir = this.initial_dir;
         rb.velocity = dir.normalized * initSpeed;
         curSpeed = initSpeed;
+        ball_start = true;
+        this.gameObject.GetComponent<BoxCollider2D>().enabled = true;
     }
+
 
     public void SpeedCkeck()
     {
         if (rb.velocity.magnitude < 2f)
         {
-            Invoke("NewGame", 2f);
+            EndBall();
         }
         curSpeed = rb.velocity.magnitude;
     }
@@ -137,9 +166,11 @@ public class Pong : MonoBehaviour {
         this.buffCarriers.Clear();
     }
 
-    public void Nothing()
+    private void EndBall()
     {
-
+        GameManager.gameManager.pongController.OnPongDestroyed(gameObject);
+        Destroy(gameObject);
     }
+
 }
 

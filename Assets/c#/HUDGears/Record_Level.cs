@@ -15,6 +15,7 @@ public class Record_Level : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        text.text = "Level: " + GameManager.gameManager.level;
+        //text.text = "Level: " + GameManager.gameManager.level;
+        text.text = "Try to reach score " + GameManager.gameManager.max_score + " !";
     }
 }

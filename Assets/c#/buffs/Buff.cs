@@ -70,6 +70,13 @@ public abstract class Buff
             case (2):
                 buff = new BarLengthChange(0f, 2f, obj, 1.1f);
                 break;
+
+           /*
+           * 2: new pong
+           */
+            case (3):
+                buff = new NewPong(0f, 2f, obj);
+                break;
             default:
                 buff = new PongSpeedChange(0f, 0f, obj, 0f);
                 break;

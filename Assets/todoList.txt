@@ -6,3 +6,15 @@ pong speed up at breaking blocks.
 breaking some blocks gains powers(two balls, extra life, etc).
 before next level choose from three boosts(smaller paddle but faster ball, etc)
 sound effects
+
+
+Problems:
+sometimes it reflects back at a non-sensical angle
+
+also we should just focus on making based game first, add power-ups last
+
+can you make speed of all balls shared?
+
+one of the power-ups makes ball speed way too slow
+
+so if 1 ball, each bounce +x% --> 2 ball each bounce +x-1% --> 3 ball each bounce +x-2%

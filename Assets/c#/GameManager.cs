@@ -6,9 +6,10 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public int numOfLife = 3;
-    public int level = 50;
-    public int totalLevels = 100;
+    public int numOfLife = 5;
+    public int level = 1;
+    public int totalLevels = 10;
+    public int max_score = 10;
     public bool solo = false;
     public int[] lifes = {3,3};
     public Vector3[] dirs = {new Vector3(1,0,0), new Vector3(-1, 0, 0), new Vector3(-1, -1, 0),
@@ -21,6 +22,7 @@ public class GameManager : MonoBehaviour
     public bool isOnline = false;
     public int player0PaddleSerialNum = 0;
     public int player1PaddleSerialNum = 0;
+    public PongController pongController;
 
     public bool gameStart = true;
 
@@ -41,7 +43,6 @@ public class GameManager : MonoBehaviour
     public void NewGame()
     {
         SceneManager.LoadScene(1);
-        Invoke("Nothing", 2f);
         SetLife(numOfLife);
         level = 1;
         score = 0;
@@ -104,10 +105,16 @@ public class GameManager : MonoBehaviour
     {
         blocks = GameObject.FindWithTag("Respawn").transform;
         this.score += score_in;
-        if (gameStart && blocks.childCount <= 1)
+        //if (gameStart && blocks.childCount <= 1)
+        //{
+        //    gameStart = false;
+        //    HUD.GoNextLevel();
+        //}
+        if (gameStart && score >= max_score)
         {
+            // game over
             gameStart = false;
-            HUD.GoNextLevel();
+            HUD.ShowGameSummary();
         }
     }
 
@@ -139,8 +146,4 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public static void Nothing()
-    {
-
-    }
 }

@@ -5,10 +5,16 @@ using UnityEngine;
 public class BuffCarrier{
 
     private int buffCode;
+    GameObject thisobject;
 
     public BuffCarrier()
     {
 
+    }
+
+    public BuffCarrier(GameObject gameObject)
+    {
+        thisobject = gameObject;
     }
 
     public BuffCarrier(int buffCode)
@@ -34,6 +40,9 @@ public class BuffCarrier{
                 break;
             case BuffKeyType.BarBuff:
                 collision.gameObject.GetComponent<Pong>().AddBuffToPlayer(buffCode);
+                break;
+            case BuffKeyType.OtherBuff:
+                thisobject.GetComponent<Blocks>().AddBuff();
                 break;
             default:
                 break;

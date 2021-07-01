@@ -72,7 +72,7 @@ public class LevelManager: MonoBehaviour
         Object.Destroy(block);
         for (int i = 0; i < num_block_on_x; i++)
         {
-            for (int j = 0; j < num_block_on_x; j++)
+            for (int j = 0; j < num_block_on_y; j++)
             {
                 if (placements.Contains(block_count))
                 {
@@ -84,6 +84,8 @@ public class LevelManager: MonoBehaviour
                     block.transform.localScale = new Vector3(1, 1, 1);
                     if (buff_place.Contains(block_count))
                         block.GetComponent<Blocks>().intialize(Random.Range(0, 2));
+                    else
+                        block.GetComponent<Blocks>().intialize(-1);
                 }
                 block_count++;
                 if (block_count >= game_maximum_block)

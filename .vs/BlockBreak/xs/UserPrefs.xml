@@ -1,10 +1,16 @@
 ﻿<Properties StartupConfiguration="{2DD59373-ACCE-44C6-AAFA-39EC0C110E44}|">
-  <MonoDevelop.Ide.Workbench ActiveDocument="Assets/c#/GameMechanics/LevelManager.cs">
+  <MonoDevelop.Ide.Workbench ActiveDocument="Assets/c#/GameMechanics/PongController.cs">
     <Files>
-      <File FileName="Assets/c#/GameMechanics/Controller.cs" Line="17" Column="21" />
-      <File FileName="Assets/c#/GameManager.cs" Line="10" Column="27" />
-      <File FileName="Assets/c#/GameMechanics/LevelManager.cs" Line="58" Column="9" />
-      <File FileName="Assets/c#/GameMechanics/Blocks.cs" Line="34" Column="9" />
+      <File FileName="Assets/c#/GameManager.cs" Line="25" Column="42" />
+      <File FileName="Assets/c#/GameMechanics/Blocks.cs" Line="110" Column="45" />
+      <File FileName="Assets/c#/GameMechanics/PongController.cs" Line="51" Column="27" />
+      <File FileName="Assets/c#/GameMechanics/ContinuousLevelManager.cs" Line="7" Column="2" />
+      <File FileName="Assets/c#/GameMechanics/Pong.cs" Line="171" Column="55" />
+      <File FileName="Assets/c#/buffs/NewPong.cs" Line="14" Column="9" />
+      <File FileName="Assets/c#/buffs/BarLengthChange.cs" Line="12" Column="9" />
+      <File FileName="Assets/c#/buffs/Buff.cs" Line="78" Column="49" />
+      <File FileName="Assets/c#/buffGears/BuffCarrier.cs" Line="45" Column="61" />
+      <File FileName="Assets/c#/buffGears/BuffManager.cs" Line="1" Column="1" />
     </Files>
     <Pads>
       <Pad Id="ProjectPad">
@@ -15,7 +21,7 @@
                 <Node name="buffGears" expanded="True" />
                 <Node name="buffs" expanded="True" />
                 <Node name="GameMechanics" expanded="True">
-                  <Node name="LevelManager.cs" selected="True" />
+                  <Node name="PongController.cs" selected="True" />
                 </Node>
                 <Node name="HUDGears" expanded="True" />
               </Node>
@@ -27,7 +33,7 @@
   </MonoDevelop.Ide.Workbench>
   <MonoDevelop.Ide.DebuggingService.PinnedWatches />
   <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
-  <MonoDevelop.Ide.ItemProperties.Assembly-CSharp PreferredExecutionTarget="Unity.Editor" />
+  <MonoDevelop.Ide.ItemProperties.Assembly-CSharp PreferredExecutionTarget="afc7ec0f-8ed1-4a99-882a-df45e8be89fc" />
   <MonoDevelop.Ide.DebuggingService.Breakpoints>
     <BreakpointStore />
   </MonoDevelop.Ide.DebuggingService.Breakpoints>
